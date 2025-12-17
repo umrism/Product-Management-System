@@ -1,0 +1,21 @@
+# Dependency folders (Thousands of files we don't need to upload)
+node_modules/
+sampleui/node_modules/
+react-client/node_modules/
+
+# Build outputs
+bin/
+obj/
+dist/
+publish/
+
+# IDE and System files
+.vs/
+.vscode/
+.DS_Store
+*.user
+
+# Local Environment/Secrets (Don't upload these!)
+.env
+.env.local
+appsettings.Development.json

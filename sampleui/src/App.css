@@ -1,0 +1,275 @@
+/* =================================================================
+   1. Custom Variables (The Chrome Look)
+   ================================================================= */
+
+:root {
+    --chrome-bg: #495057; /* Dark Gray (Chrome Color) */
+    --chrome-border: #343a40; /* Darker border */
+    --shadow: 0 2px 4px rgba(0, 0, 0, 0.15); 
+    --text-color-primary: #333333; /* Light text for dark background */
+    
+    /* --- Sidebar Theme --- */
+    --sidebar-bg: #343a40; /* Blackish Gray (Dark Sidebar) */
+    --sidebar-text: #cccccc; 
+    
+    /* ⭐ CHANGED: Sidebar hover and active colors (was blue, changed to golden yellow) */
+    --sidebar-hover-bg: #4f5a64; /* Subtle dark hover */
+    --sidebar-hover-text: white;
+    --sidebar-active-bg: #21201e; /* Golden Yellow for Active Link (Corresponding Color) */
+    --sidebar-active-text: #343a40; /* Dark text for light active background */
+}
+
+/* Optional: Dark Mode Support (uncomment and adjust if needed) */
+/* @media (prefers-color-scheme: dark) {
+    :root {
+        --chrome-bg: #2d2d30;
+        --chrome-border: #444444;
+        --shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+        --text-color-primary: #e0e0e0;
+
+        --sidebar-bg: #1e1e1e;
+        --sidebar-text: #cccccc;
+        --sidebar-hover-bg: #3c3c3c;
+        --sidebar-hover-text: white;
+        --sidebar-active-bg: #007bff;
+    }
+} */
+
+
+/* =================================================================
+   2. Global Reset and Layout Structure
+   (Ensures full height and correct font/background on body)
+   ================================================================= */
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f4f7f9; /* Soft background for the main content area */
+    color: var(--text-color-primary);
+    min-height: 100vh;
+}
+
+/* The main container grid */
+.app-container {
+    display: grid;
+    /* Rows: Header (60px) | Main Content (1fr) | Footer (40px) */
+    grid-template-rows: 60px 1fr 40px; 
+    grid-template-columns: 1fr;
+    min-height: 100vh;
+}
+
+
+/* =================================================================
+   3. Header, Footer, Sidebar Styling
+   ================================================================= */
+
+/* --- Header --- */
+.app-header {
+    grid-row: 1;
+    /* ⭐ ENSURE THIS LINE IS PRESENT AND CORRECT */
+    background-color: var(--chrome-bg); 
+    /* ... rest of the properties ... */
+    
+    border-bottom: 1px solid var(--chrome-border);
+    box-shadow: var(--shadow);
+    
+    color: var(--text-color-primary); 
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+.logo { 
+  color:#cccccc;
+    font-size: 1.5em; 
+    font-weight: bold; 
+    
+}
+.user-info { 
+    color: #cccccc; 
+    font-size: 0.9em; 
+}
+
+
+/* --- Main Content Wrapper (Contains Sidebar and Main Area) --- */
+.main-content-wrapper {
+    grid-row: 2;
+    display: flex;
+}
+
+/* --- Sidebar --- */
+.app-sidebar {
+    width: 200px;
+    background-color: var(--sidebar-bg); /* Use the dark sidebar color */
+    border-right: 1px solid var(--chrome-border);
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1); 
+
+    color: var(--sidebar-text);
+    padding-top: 20px;
+    flex-shrink: 0; 
+}
+.app-sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.app-sidebar li a {
+    display: block;
+    padding: 12px 20px;
+    text-decoration: none;
+    color: var(--sidebar-text); 
+    transition: background-color 0.2s, color 0.2s;
+}
+.app-sidebar li a:hover {
+    background-color: var(--sidebar-hover-bg);
+    color: var(--sidebar-hover-text);
+}
+.app-sidebar li a.active {
+    background-color: var(--sidebar-active-bg);
+    color: var(--sidebar-hover-text);
+    font-weight: bold;
+    border-left: 5px solid #82817e; 
+    padding-left: 15px; 
+}
+
+
+/* --- Footer --- */
+.app-footer {
+    grid-row: 3;
+    background-color: var(--chrome-bg);
+    border-top: 1px solid var(--chrome-border);
+    box-shadow: var(--shadow);
+
+    color: #cccccc;
+    text-align: center;
+    padding: 10px 20px;
+    font-size: 0.8em;
+}
+
+
+/* =================================================================
+   4. Main Content Area Styling
+   ================================================================= */
+
+.app-main {
+    flex-grow: 1;
+    padding: 20px;
+    overflow-y: auto; 
+}
+
+.status-bar {
+    background-color: #fff3cd; /* Light warning color for status bar */
+    color: #856404;
+    padding: 10px;
+    border: 1px solid #ffeeba;
+    margin-bottom: 20px;
+    border-radius: 4px;
+}
+
+/* Content Blocks for the DashboardPage */
+.form-section, .list-section {
+    background-color: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+}
+
+/* --- Form and Input Styling --- */
+.form-section input,
+.form-section button {
+    padding: 8px;
+    margin-right: 10px;
+    margin-bottom: 10px;
+    border-radius: 4px;
+    border: 1px solid #ced4da;
+    font-size: 1em;
+}
+.form-section button {
+    background-color: #28a745;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.form-section button:hover:not(:disabled) {
+    background-color: #218838;
+}
+.form-section button:disabled {
+    background-color: #6c757d;
+    cursor: not-allowed;
+}
+
+/* --- Product List Styling --- */
+.product-list {
+    list-style: none;
+    padding: 0;
+}
+.product-list li {
+    padding: 10px 0;
+    border-bottom: 1px dashed #e9ecef;
+}
+.product-list li:last-child {
+    border-bottom: none;
+}
+
+
+/* =================================================================
+   5. Special States (Loading/Auth Failure)
+   ================================================================= */
+
+.loading-screen, .auth-failure {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    flex-direction: column;
+    text-align: center;
+    background-color: #f4f7f9;
+}
+
+/* --- Notification Popup Styling --- */
+.notification-popup {
+    position: fixed; /* Fixed position relative to viewport */
+    top: 70px; /* Below the header */
+    right: 20px;
+    z-index: 1000; /* Ensure it is above all other content */
+    
+    background-color: #28a745; /* Green background for success */
+    color: white;
+    padding: 15px 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    font-weight: bold;
+    opacity: 1;
+    transition: opacity 0.3s ease-in-out;
+}
+
+/* Optional: Style for Error Notifications */
+.notification-popup.error {
+    background-color: #dc3545; /* Red background for error */
+}
+
+.dashboard-columns {
+    display: flex;
+    gap: 20px; /* Space between the two columns */
+    margin-bottom: 20px;
+}
+
+.dashboard-columns > .form-section,
+.dashboard-columns > .list-section {
+    flex: 1 1 50%; /* Grow: 1, Shrink: 1, Base Size: 50% */
+    min-width: 0; /* Prevents overflow issues */
+    margin-bottom: 0; /* Remove redundant bottom margin inside the columns container */
+}
+
+/* Optional: Ensure they stack vertically on small screens (mobile-first approach) */
+@media (max-width: 768px) {
+    .dashboard-columns {
+        flex-direction: column;
+        gap: 0; /* Reduce gap when stacking */
+    }
+    .dashboard-columns > .form-section {
+        margin-bottom: 20px; /* Re-add margin between stacked sections */
+    }
+}
